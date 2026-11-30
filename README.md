@@ -10,7 +10,31 @@ Relay is an accessibility-first, voice-native intelligence layer for **Android, 
 
 ## Status
 
-**Phase 0 complete — foundations in progress.** Nothing user-facing works yet. Every feature's real, per-platform status is tracked in [`docs/FEATURE_MATRIX.md`](docs/FEATURE_MATRIX.md), and every claim of progress is backed by evidence in [`docs/PROGRESS.md`](docs/PROGRESS.md).
+**v0.1.1 available (Android APK, Windows installer, and Web Dashboard).** Android voice control and on-device execution have been tested on a real device (Moto G82 5G). Every feature's real, per-platform status is tracked in [`docs/FEATURE_MATRIX.md`](docs/FEATURE_MATRIX.md), and every claim of progress is backed by evidence in [`docs/PROGRESS.md`](docs/PROGRESS.md).
+
+## Download (Android & Windows)
+
+- **Android APK (direct download):** [`Relay-0.1.1-android-debug.apk`](https://github.com/nagasaipradhyumnapoola/relay_apk/releases/download/v0.1.1/Relay-0.1.1-android-debug.apk)
+- **All releases & Windows installer:** [GitHub Releases](https://github.com/nagasaipradhyumnapoola/relay_apk/releases/latest)
+
+To install the Android APK:
+1. Download the APK on your Android phone (Android 8.0+).
+2. Allow **Install unknown apps** for your browser in **Settings → Apps → Special app access**.
+3. Open the downloaded APK and tap **Install** (debug-signed builds show an expected unknown-source warning).
+4. Enable **Relay** in **Settings → Accessibility** and press **Volume Up + Volume Down** together to start listening.
+
+## Quickstart (Docker Web Dashboard)
+
+Start the Relay web dashboard (APK/installer download hub + interactive AI command planner) in one command:
+
+```bash
+docker compose up --build
+```
+
+Then open **http://localhost:3000** in your browser.
+
+- **No secret keys or `.env` file required:** The app starts and displays its main screen immediately without any API keys.
+- **Optional environment variables:** Copy `.env.example` to `.env` if you want to add `SARVAM_API_KEY` (to enable live AI command planning) or `GITHUB_TOKEN`. Without `SARVAM_API_KEY`, the demo shows a clear *"Key not set"* message while all other features work normally.
 
 ## Principles
 
@@ -29,7 +53,8 @@ Relay is an accessibility-first, voice-native intelligence layer for **Android, 
 | [`shared/contracts/`](shared/contracts) | Versioned JSON Schemas shared by every language |
 | [`design/`](design) | Design tokens, logo and fonts |
 | [`providers/`](providers), [`inference/`](inference) | Cloud provider adapters and local inference |
-| [`backend/`](backend) | Optional sync / relay / community service |
+| [`backend/`](backend) | Relay Web Dashboard (Node/Express UI, release hub, and live AI command demo) |
+| [`docker-compose.yml`](docker-compose.yml) | One-command Docker setup exposing the web dashboard on port `3000` |
 | [`docs/`](docs) | Spec, architecture, matrices, security model, ADRs |
 
 ## Documentation
