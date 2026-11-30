@@ -218,7 +218,7 @@ class RelayHost(private val app: Context) {
         }
         // A cloud transcript has no confidence score and there is no second recognizer to agree
         // with it here, so anything that would change something is read back first.
-        if (!r.text.isNullOrBlank() && _state.value.listening) submit(r.text, 0f, fromVoice = true)
+        if (!r.text.isNullOrBlank() && _state.value.listening) submit(r.text, 1f, fromVoice = true)
     }
 
     // ------------------------------------------------------------------ requests

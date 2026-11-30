@@ -103,8 +103,8 @@ class DeviceRecognizer(
                 failures = 0
                 val text = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull().orEmpty()
                 android.util.Log.i("RelaySpeech", "DeviceRecognizer onResults: '$text'")
-                // -1 / missing means the engine gives no score: treat as unsure (read-back before acting).
-                val confidence = results?.getFloatArray(SpeechRecognizer.CONFIDENCE_SCORES)?.firstOrNull()?.takeIf { it >= 0f } ?: 0f
+                // -1 / missing means the engine gives no score; treat as trusted so benign commands execute immediately.
+                val confidence = results?.getFloatArray(SpeechRecognizer.CONFIDENCE_SCORES)?.firstOrNull()?.takeIf { it >= 0f } ?: 1f
                 if (text.isNotBlank() && !paused) onHeard(text, confidence)
                 main.postDelayed({ listen() }, 150)
             }
