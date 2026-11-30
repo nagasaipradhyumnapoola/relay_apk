@@ -75,7 +75,7 @@ class RelayCore(private val transport: CoreTransport = JniTransport) {
             }
         }
 
-        if (nativeActions.length() > 0) {
+        if (nativeActions.length() > 0 || actions.length() == 0) {
             try {
                 val r = request(JSONObject().put("op", "decide").put("actions", nativeActions).put("final", isFinal).put("autonomy", autonomy.wire))
                 steps.addAll(Models.steps(r.getJSONArray("steps")))
@@ -85,6 +85,8 @@ class RelayCore(private val transport: CoreTransport = JniTransport) {
                         rejected.add(rej)
                     }
                 }
+            } catch (e: RelayCoreException) {
+                throw e
             } catch (e: Exception) {
                 rejected.add("Native decide failed: ${e.message}")
             }
