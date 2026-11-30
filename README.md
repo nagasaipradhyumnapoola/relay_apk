@@ -12,29 +12,43 @@ Relay is an accessibility-first, voice-native intelligence layer for **Android, 
 
 **v0.1.1 available (Android APK, Windows installer, and Web Dashboard).** Android voice control and on-device execution have been tested on a real device (Moto G82 5G). Every feature's real, per-platform status is tracked in [`docs/FEATURE_MATRIX.md`](docs/FEATURE_MATRIX.md), and every claim of progress is backed by evidence in [`docs/PROGRESS.md`](docs/PROGRESS.md).
 
-## Download (Android & Windows)
+## 🚀 Try Relay Now (Phone or Laptop)
 
-- **Android APK (direct download):** [`Relay-0.1.1-android-debug.apk`](https://github.com/nagasaipradhyumnapoola/relay_apk/releases/download/v0.1.1/Relay-0.1.1-android-debug.apk)
-- **All releases & Windows installer:** [GitHub Releases](https://github.com/nagasaipradhyumnapoola/relay_apk/releases/latest)
+| Platform | How to try | Link |
+|---|---|---|
+| **📱 Android Phone (8.0+)** | Tap on your phone to download & install the APK | [**Download Relay v0.1.1 APK**](https://github.com/nagasaipradhyumnapoola/relay_apk/releases/download/v0.1.1/Relay-0.1.1-android-debug.apk) |
+| **📦 All Releases & Windows** | View release notes, APK, Windows `.exe`, and SHA-256 checksums | [**GitHub Releases (v0.1.1)**](https://github.com/nagasaipradhyumnapoola/relay_apk/releases/tag/v0.1.1) |
+| **💻 Laptop (Docker Web App)** | Run `docker compose up --build` and open `http://localhost:3000` | See [Docker Quickstart](#-on-your-laptop-one-command-docker) below |
 
-To install the Android APK:
-1. Download the APK on your Android phone (Android 8.0+).
+---
+
+### 📱 On Your Android Phone (8.0+)
+
+> **Opening this page on your phone?** Tap here to download directly:
+> 👉 [**Relay-0.1.1-android-debug.apk**](https://github.com/nagasaipradhyumnapoola/relay_apk/releases/download/v0.1.1/Relay-0.1.1-android-debug.apk)
+
+1. **Download the APK** from the link above (or from the [v0.1.1 Release page](https://github.com/nagasaipradhyumnapoola/relay_apk/releases/tag/v0.1.1)).
 2. Allow **Install unknown apps** for your browser in **Settings → Apps → Special app access**.
-3. Open the downloaded APK and tap **Install** (debug-signed builds show an expected unknown-source warning).
-4. Enable **Relay** in **Settings → Accessibility** and press **Volume Up + Volume Down** together to start listening.
+3. Open the downloaded APK and tap **Install** *(debug-signed builds show an expected unknown-source warning — tap Install anyway)*.
+4. Enable **Relay** in **Settings → Accessibility**.
+5. Press **Volume Up + Volume Down** together to start talking!
 
-## Quickstart (Docker Web Dashboard)
+---
 
-Start the Relay web dashboard (APK/installer download hub + interactive AI command planner) in one command:
+### 💻 On Your Laptop (One-Command Docker)
+
+Start the Relay Web Dashboard (download hub + interactive AI command planner) with a single command:
 
 ```bash
+git clone https://github.com/nagasaipradhyumnapoola/relay_apk.git
+cd relay_apk
 docker compose up --build
 ```
 
 Then open **http://localhost:3000** in your browser.
 
-- **No secret keys or `.env` file required:** The app starts and displays its main screen immediately without any API keys.
-- **Optional environment variables:** Copy `.env.example` to `.env` if you want to add `SARVAM_API_KEY` (to enable live AI command planning) or `GITHUB_TOKEN`. Without `SARVAM_API_KEY`, the demo shows a clear *"Key not set"* message while all other features work normally.
+- **No API keys or `.env` file needed:** The app starts and displays its main screen immediately out of the box.
+- **Optional keys:** Copy `.env.example` to `.env` if you want to add `SARVAM_API_KEY` (for live AI command planning) or `GITHUB_TOKEN`. Without `SARVAM_API_KEY`, the live demo cleanly displays a *"Key not set"* message while every other feature works normally.
 
 ## Principles
 
