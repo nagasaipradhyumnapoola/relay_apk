@@ -1,0 +1,13 @@
+services:
+  relay-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - GITHUB_REPO=${GITHUB_REPO:-nagasaipradhyumnapoola/relay_apk}
+      - SARVAM_API_KEY=${SARVAM_API_KEY:-}
+      - GITHUB_TOKEN=${GITHUB_TOKEN:-}
+    restart: unless-stopped

@@ -111,5 +111,7 @@ jobs:
           body_path: docs/releases/${{ github.ref_name }}.md
           # 0.x versions are pre-releases: not yet tested on real devices by the owner.
           prerelease: ${{ startsWith(github.ref_name, 'v0.') }}
+          draft: false
           files: dist/*
           fail_on_unmatched_files: true
+          overwrite_files: true

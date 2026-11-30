@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Relay — Voice AI for Android & Windows</title>
+  <style>
+    :root {
+      --bg: #0d0d0f;
+      --surface: #18181b;
+      --border: #2a2a2f;
+      --accent: #6366f1;
+      --accent-light: #818cf8;
+      --text: #f4f4f5;
+      --muted: #71717a;
+      --success: #22c55e;
+      --warn: #f59e0b;
+      --error: #ef4444;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; }
+    a { color: var(--accent-light); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── layout ── */
+    header { max-width: 860px; margin: 0 auto; padding: 60px 24px 32px; text-align: center; }
+    main   { max-width: 860px; margin: 0 auto; padding: 0 24px 80px; }
+    section { margin-bottom: 56px; }
+
+    /* ── hero ── */
+    .logo { font-size: 3rem; margin-bottom: 12px; }
+    h1 { font-size: 2.4rem; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 12px; }
+    .tagline { font-size: 1.15rem; color: var(--muted); max-width: 580px; margin: 0 auto 32px; }
+    .badge-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 8px; }
+    .badge { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px 14px; font-size: 0.8rem; color: var(--muted); }
+    .badge.green { border-color: var(--success); color: var(--success); }
+    .badge.purple { border-color: var(--accent); color: var(--accent-light); }
+
+    /* ── download card ── */
+    .download-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; margin-bottom: 20px; }
+    .download-card h2 { font-size: 1.1rem; margin-bottom: 16px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.75rem; }
+    .asset-list { display: flex; flex-direction: column; gap: 12px; }
+    .asset { display: flex; align-items: center; gap: 14px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px 18px; transition: border-color 0.15s; }
+    .asset:hover { border-color: var(--accent); }
+    .asset-icon { font-size: 1.5rem; flex-shrink: 0; }
+    .asset-info { flex: 1; min-width: 0; }
+    .asset-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .asset-meta { font-size: 0.8rem; color: var(--muted); }
+    .btn-dl { background: var(--accent); color: #fff; border: none; border-radius: 8px; padding: 10px 20px; font-size: 0.9rem; font-weight: 600; cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-block; }
+    .btn-dl:hover { background: var(--accent-light); text-decoration: none; }
+    .release-meta { font-size: 0.82rem; color: var(--muted); margin-top: 12px; }
+    .loading { color: var(--muted); font-style: italic; }
+
+    /* ── install steps ── */
+    .steps { display: flex; flex-direction: column; gap: 12px; }
+    .step { display: flex; gap: 14px; align-items: flex-start; }
+    .step-num { background: var(--accent); color: #fff; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+    .step-text { flex: 1; }
+    code { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; font-size: 0.85em; font-family: monospace; }
+
+    /* ── features ── */
+    .feature-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+    .feature-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+    .feature-card .icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feature-card h3 { font-size: 1rem; margin-bottom: 6px; }
+    .feature-card p { font-size: 0.88rem; color: var(--muted); }
+
+    /* ── demo ── */
+    h2.section-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 8px; }
+    .section-desc { color: var(--muted); margin-bottom: 20px; font-size: 0.95rem; }
+    .demo-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+    .key-status { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; padding: 10px 14px; border-radius: 8px; font-size: 0.88rem; }
+    .key-status.ok   { background: #052e16; border: 1px solid #166534; color: var(--success); }
+    .key-status.warn { background: #1c1400; border: 1px solid #854d0e; color: var(--warn); }
+    .demo-input-row { display: flex; gap: 10px; }
+    #commandInput { flex: 1; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; color: var(--text); font-size: 1rem; outline: none; }
+    #commandInput:focus { border-color: var(--accent); }
+    #commandInput::placeholder { color: var(--muted); }
+    #sendBtn { background: var(--accent); color: #fff; border: none; border-radius: 8px; padding: 12px 22px; font-size: 0.95rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    #sendBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+    #demoResult { margin-top: 20px; display: none; }
+    .result-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 8px; }
+    .result-summary { font-size: 1.05rem; font-weight: 600; margin-bottom: 14px; }
+    .action-list { display: flex; flex-direction: column; gap: 8px; }
+    .action-item { display: flex; gap: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; font-size: 0.88rem; }
+    .action-type { background: var(--accent); color: #fff; border-radius: 4px; padding: 1px 8px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; white-space: nowrap; align-self: center; }
+    .action-detail { color: var(--muted); }
+    .action-detail strong { color: var(--text); }
+    .confirm-warn { background: #1c0f00; border: 1px solid #92400e; border-radius: 8px; padding: 10px 14px; color: var(--warn); font-size: 0.88rem; margin-top: 10px; }
+    .raw-json { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px; font-family: monospace; font-size: 0.82rem; white-space: pre-wrap; overflow-x: auto; color: var(--muted); margin-top: 10px; }
+    .error-box { background: #1a0505; border: 1px solid #7f1d1d; border-radius: 8px; padding: 14px; color: var(--error); font-size: 0.9rem; margin-top: 10px; }
+    .example-commands { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .example-btn { background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; font-size: 0.82rem; cursor: pointer; color: var(--text); transition: border-color 0.15s; }
+    .example-btn:hover { border-color: var(--accent-light); color: var(--accent-light); }
+
+    /* ── footer ── */
+    footer { border-top: 1px solid var(--border); padding: 32px 24px; text-align: center; color: var(--muted); font-size: 0.85rem; max-width: 860px; margin: 0 auto; }
+    footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🔁</div>
+  <h1>Relay</h1>
+  <p class="tagline">Accessibility-first, voice-native AI for Android &amp; Windows. Talk to your devices — Relay does the rest.</p>
+  <div class="badge-row">
+    <span class="badge green" id="ciBadge">⏳ Checking CI…</span>
+    <span class="badge purple">v0.1.1</span>
+    <span class="badge">Android 8.0+</span>
+    <span class="badge">Open Source</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- DOWNLOAD -->
+  <section>
+    <h2 class="section-title">📲 Download</h2>
+    <p class="section-desc">Install Relay on your Android phone. No account needed.</p>
+    <div class="download-card">
+      <h2>Latest release</h2>
+      <div id="assetList" class="asset-list">
+        <p class="loading">Fetching release info…</p>
+      </div>
+      <p class="release-meta" id="releaseMeta"></p>
+    </div>
+  </section>
+
+  <!-- INSTALL STEPS -->
+  <section>
+    <h2 class="section-title">🛠 How to install</h2>
+    <p class="section-desc">Android blocks APKs from unknown sources by default — here's how to allow it.</p>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-text">Download <strong>Relay-…-android-debug.apk</strong> above on your phone.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">Go to <code>Settings → Apps → Special app access → Install unknown apps</code> and allow your browser or file manager.</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text">Open the downloaded file and tap <strong>Install</strong>. Android may show a warning — that is expected for debug builds.</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-text">Open Relay → go to <code>Settings → Accessibility → Relay</code> and enable the service.</div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-text">Press <strong>Volume Up + Volume Down</strong> together to start listening. Say a command!</div></div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section>
+    <h2 class="section-title">✨ Features</h2>
+    <div class="feature-grid">
+      <div class="feature-card"><div class="icon">🎙️</div><h3>Voice-native</h3><p>Press volume keys to speak. No button on screen to find.</p></div>
+      <div class="feature-card"><div class="icon">🌐</div><h3>10+ Languages</h3><p>English, Hindi, Telugu, Tamil, Kannada, Hinglish and more.</p></div>
+      <div class="feature-card"><div class="icon">🔑</div><h3>Your own AI keys</h3><p>Bring Sarvam, OpenAI, Gemini, Anthropic or any gateway. Keys stay on your device.</p></div>
+      <div class="feature-card"><div class="icon">♿</div><h3>Accessibility first</h3><p>Built for blind and low-vision users. Works for everyone.</p></div>
+      <div class="feature-card"><div class="icon">🛡️</div><h3>You stay in control</h3><p>Destructive actions (send, delete, pay) are read back and confirmed before running.</p></div>
+      <div class="feature-card"><div class="icon">📡</div><h3>Offline-capable</h3><p>Useful with no internet and no account. Cloud is optional.</p></div>
+    </div>
+  </section>
+
+  <!-- LIVE DEMO -->
+  <section>
+    <h2 class="section-title">🤖 Try the AI live</h2>
+    <p class="section-desc">Type a voice command below and see how Relay's AI decides which actions to take.</p>
+    <div class="demo-box">
+      <div id="keyStatus" class="key-status warn">⚠️ Checking API key status…</div>
+      <div class="demo-input-row">
+        <input id="commandInput" type="text" placeholder="e.g. open calculator and type 42" maxlength="500" />
+        <button id="sendBtn">Send</button>
+      </div>
+      <div class="example-commands">
+        <span class="example-btn" onclick="tryExample(this)">open calculator</span>
+        <span class="example-btn" onclick="tryExample(this)">send a WhatsApp to Mum saying I'm home</span>
+        <span class="example-btn" onclick="tryExample(this)">turn on wifi</span>
+        <span class="example-btn" onclick="tryExample(this)">open YouTube and search lo-fi music</span>
+        <span class="example-btn" onclick="tryExample(this)">what's the time</span>
+      </div>
+      <div id="demoResult"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>
+    <a href="https://github.com/nagasaipradhyumnapoola/relay_apk" target="_blank">GitHub</a> ·
+    <a href="https://github.com/nagasaipradhyumnapoola/relay_apk/releases" target="_blank">All releases</a> ·
+    <a href="https://github.com/nagasaipradhyumnapoola/relay_apk/blob/main/docs/SECURITY_MODEL.md" target="_blank">Security</a>
+  </p>
+  <p style="margin-top:8px;">Relay is open source · MIT License · Built for accessibility</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
