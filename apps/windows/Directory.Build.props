@@ -8,7 +8,7 @@
     <PlatformTarget>x64</PlatformTarget>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Company>Relay</Company>
     <Product>Relay</Product>
     <!-- Absolute path to the Rust workspace, used to build and ship relay_core.dll. -->
