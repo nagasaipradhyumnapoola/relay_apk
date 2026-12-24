@@ -6,7 +6,9 @@
 
 <p align="center"><strong>The ability to see a screen should never decide who can use technology.</strong></p>
 
-Relay is an accessibility-first, voice-native intelligence layer for **Android, Windows and macOS**. It listens, perceives what is on screen, understands what you want, notices what changed, and carries out actions you authorize — then checks that they actually worked. It is built first for blind and visually impaired people, and works for anyone who would rather talk to their devices than hunt through them.
+Relay is a voice-first accessibility assistant designed for Android, Windows and macOS. It helps blind and visually impaired users interact with their devices through speech, understand what is on the screen, and request actions without relying on visual controls.
+
+It checks what changed after an action and asks for approval before consequential actions. See the release status below for what has been tested on each platform.
 
 ## Status
 
